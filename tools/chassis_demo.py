@@ -45,6 +45,7 @@ def plate_background(sequence, i):
     d.rectangle((0, 0, 1920, 103), fill=DARK[::-1])
     label(d, 46, 51, "RMU 2027", 37, (195, 231, 115))
     label(d, 319, 50, "四装甲板车辆建模与短时预测", 38, WHITE)
+    label(d, 1530, 51, "CPU    AMD Ryzen 9 9900X", 24, (220, 208, 186), False, "rm")
     label(
         d,
         1871,
@@ -285,6 +286,7 @@ def main():
     ap.add_argument("root", type=Path)
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--music", action="store_true")
+    ap.add_argument("--output", type=Path, default=Path("RMU2027_Chassis.mp4"))
     args = ap.parse_args()
     paths = sorted(args.root.rglob("*.mp4"))
     cv2.setNumThreads(2)
@@ -331,7 +333,7 @@ def main():
         "yuv420p",
         "-movflags",
         "+faststart",
-        "RMU2027_Chassis.mp4",
+        str(args.output),
     ]
     if not args.preview:
         enc = subprocess.Popen(encoder, stdin=subprocess.PIPE)
