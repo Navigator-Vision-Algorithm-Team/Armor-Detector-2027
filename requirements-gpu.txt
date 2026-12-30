@@ -1,0 +1,3 @@
+-r requirements.txt
+# Install the CUDA-enabled wheel for your NVIDIA driver.
+torch>=2.7

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.dll binary
+*.pt binary
+*.jpg binary
+*.zip binary
+armor/weights.h linguist-generated=true
+armor/pose.h linguist-generated=true
+results/*.json linguist-generated=true

@@ -1,0 +1,33 @@
+{
+  "frames": 160,
+  "iterations": 3000,
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "classical": {
+    "mean_ms": 0.42477596666666667,
+    "median_ms": 0.29819999999999997,
+    "p95_ms": 1.9685,
+    "fps": 2354.18215358857,
+    "detections": 3094
+  },
+  "edge": {
+    "mean_ms": 0.35144126666666664,
+    "median_ms": 0.3388,
+    "p95_ms": 0.47522499999999984,
+    "fps": 2845.4256652462936,
+    "detections": 4202
+  },
+  "gpu": {
+    "mean_ms": 0.7865326333333332,
+    "median_ms": 0.74075,
+    "p95_ms": 1.0587099999999998,
+    "fps": 1271.4030640559565,
+    "detections": 4221
+  },
+  "yolo": {
+    "mean_ms": 1.5984307,
+    "median_ms": 1.57085,
+    "p95_ms": 1.9550099999999997,
+    "fps": 625.6136096485134,
+    "detections": 4388
+  }
+}

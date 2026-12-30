@@ -1,0 +1,19 @@
+{
+  "frames": 160,
+  "iterations": 3000,
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "edge": {
+    "mean_ms": 1.6174005666666667,
+    "median_ms": 1.5987999999999998,
+    "p95_ms": 2.0247499999999996,
+    "fps": 618.2760292095854,
+    "detections": 4202
+  },
+  "gpu": {
+    "mean_ms": 1.964366533333333,
+    "median_ms": 1.91465,
+    "p95_ms": 2.3738049999999995,
+    "fps": 509.06996379290797,
+    "detections": 4221
+  }
+}

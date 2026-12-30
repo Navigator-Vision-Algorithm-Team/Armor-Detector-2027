@@ -1,0 +1,24 @@
+# Local environments, cached data and generated clips
+.work/
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+Ultralytics/
+build/
+*.so
+*.bundle
+*.patch
+*.zip
+!RMU2027_Edge_Win64.zip
+*.mp4
+*.wav
+*.jsonl
+
+# Official downloads and local frame previews
+新装甲板视频素材-无声音/
+rules/*.pdf
+results/*.jpg
+!results/preview_02.jpg
+!results/academic_31.jpg
+results/*.png
