@@ -1,0 +1,106 @@
+{
+  "clips": [
+    {
+      "clip": 11,
+      "start_s": 5.0,
+      "frames": 450,
+      "modelled": 450,
+      "observed": 450,
+      "two": 251,
+      "median_fit_px": 1.0,
+      "forecast_pairs": 683,
+      "median_100ms_px": 4.48,
+      "p95_100ms_px": 18.98
+    },
+    {
+      "clip": 16,
+      "start_s": 9.0,
+      "frames": 450,
+      "modelled": 450,
+      "observed": 450,
+      "two": 188,
+      "median_fit_px": 0.57,
+      "forecast_pairs": 616,
+      "median_100ms_px": 2.76,
+      "p95_100ms_px": 16.34
+    },
+    {
+      "clip": 10,
+      "start_s": 13.0,
+      "frames": 450,
+      "modelled": 450,
+      "observed": 450,
+      "two": 245,
+      "median_fit_px": 0.74,
+      "forecast_pairs": 677,
+      "median_100ms_px": 4.94,
+      "p95_100ms_px": 18.42
+    },
+    {
+      "clip": 17,
+      "start_s": 4.0,
+      "frames": 450,
+      "modelled": 450,
+      "observed": 450,
+      "two": 234,
+      "median_fit_px": 0.9,
+      "forecast_pairs": 662,
+      "median_100ms_px": 4.3,
+      "p95_100ms_px": 19.0
+    },
+    {
+      "clip": 22,
+      "start_s": 7.0,
+      "frames": 450,
+      "modelled": 450,
+      "observed": 450,
+      "two": 182,
+      "median_fit_px": 0.85,
+      "forecast_pairs": 618,
+      "median_100ms_px": 3.85,
+      "p95_100ms_px": 13.43
+    },
+    {
+      "clip": 29,
+      "start_s": 5.0,
+      "frames": 450,
+      "modelled": 450,
+      "observed": 450,
+      "two": 212,
+      "median_fit_px": 0.62,
+      "forecast_pairs": 645,
+      "median_100ms_px": 3.42,
+      "p95_100ms_px": 12.48
+    },
+    {
+      "clip": 24,
+      "start_s": 8.0,
+      "frames": 450,
+      "modelled": 449,
+      "observed": 414,
+      "two": 98,
+      "median_fit_px": 1.39,
+      "forecast_pairs": 479,
+      "median_100ms_px": 6.9,
+      "p95_100ms_px": 19.86
+    },
+    {
+      "clip": 6,
+      "start_s": 19.0,
+      "frames": 450,
+      "modelled": 450,
+      "observed": 450,
+      "two": 46,
+      "median_fit_px": 0.42,
+      "forecast_pairs": 482,
+      "median_100ms_px": 1.26,
+      "p95_100ms_px": 5.7
+    }
+  ],
+  "visible_pairs": 4862,
+  "horizon_ms": 100.0,
+  "predicted_median_px": 3.825149691078664,
+  "predicted_p95_px": 16.377413338717457,
+  "stationary_median_px": 23.448988312931995,
+  "stationary_p95_px": 47.91678985208894
+}

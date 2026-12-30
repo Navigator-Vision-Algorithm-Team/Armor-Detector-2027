@@ -21,4 +21,5 @@ rules/*.pdf
 results/*.jpg
 !results/preview_02.jpg
 !results/academic_31.jpg
+!results/chassis.jpg
 results/*.png
