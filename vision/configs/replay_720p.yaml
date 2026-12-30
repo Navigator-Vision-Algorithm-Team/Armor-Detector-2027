@@ -1,0 +1,17 @@
+# Offline illustration only. Replace intrinsics and scale with camera measurements.
+armor_2027:
+  confidence: 0.88
+  led_width_mm: 102
+  led_height_mm: 90
+  max_reprojection_px: 4.0
+  chassis_radius_m: 0.20
+enemy_color: red
+min_detect_count: 3
+max_temp_lost_count: 6
+outpost_max_temp_lost_count: 6
+camera_matrix: [1200, 0, 640, 0, 1200, 360, 0, 0, 1]
+distort_coeffs: [0, 0, 0, 0, 0]
+R_gimbal2imubody: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+R_camera2gimbal: [0, 0, 1, -1, 0, 0, 0, -1, 0]
+t_camera2gimbal: [0, 0, 0]
+use_roi: false

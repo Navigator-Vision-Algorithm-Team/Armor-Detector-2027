@@ -1,0 +1,33 @@
+name: Linux vision build
+on:
+  push:
+    branches: [main]
+    paths: ['armor/**', 'vision/**', '.github/workflows/vision.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    timeout-minutes: 20
+    steps:
+      - name: Prepare isolated build container
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends git ca-certificates cmake g++ python3 libopencv-dev libeigen3-dev libfmt-dev libspdlog-dev libyaml-cpp-dev nlohmann-json3-dev libusb-1.0-0-dev ninja-build
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the offline pipeline
+        run: |
+          cmake -S vision -B build/vision -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/vision -j 2
+          ctest --test-dir build/vision --output-on-failure
+      - name: Compile Linux hardware entry points without accessing devices
+        run: |
+          python3 vision/fetch_camera_sdk.py
+          cmake -S vision -B build/vision -DSP_BUILD_ROBOT=ON
+          cmake --build build/vision -j 2
