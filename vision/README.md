@@ -13,7 +13,7 @@ ctest --test-dir build/vision --output-on-failure
 build/vision/armor_replay vision/configs/replay_720p.yaml input.mp4 > track.jsonl
 ```
 
-回放按帧号和视频 FPS 构造时间轴，将图像统一到 1280 × 720。输出 observed 为当帧检测，model 为单车滤波器的三维估计及其重投影，两者分开。无硬件指令输出。机器人按四块板建模，基地和前哨站只使用简化的数量与等角间距假设。
+回放按帧号和视频 FPS 构造时间轴，将图像统一到 1280 × 720。输出 observed 为当帧检测，model 为单车滤波器的三维估计及其重投影，forecast_100ms 为使用滤波器副本外推 100 ms 的板位。日志单独写入 stderr。无硬件指令输出。机器人按四块板建模，基地和前哨站只使用简化的数量与等角间距假设。
 
 **尺度标定**　示例配置的 LED 中心跨度 102 × 90 mm 由 17 × 15 个间距、假设 6 mm 间距得到。它和底盘半径 0.20 m 都是调试初值。实车应测量灯边中心距并替换 armor_2027 下的字段，换入对应分辨率的标定内参、畸变和外参。示例数据不支持绝对距离精度声明。
 

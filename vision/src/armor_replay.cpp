@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include <nlohmann/json.hpp>
+
 #include "tasks/auto_aim/detector.hpp"
 #include "tasks/auto_aim/tracker.hpp"
 
@@ -25,30 +26,43 @@ int main(int argc, char ** argv)
   int frame = 0;
   cv::Mat bgr;
   while (cap.read(bgr)) {
-    if (bgr.size() != cv::Size(1280, 720))
-      cv::resize(bgr, bgr, {1280, 720}, 0, 0, cv::INTER_AREA);
+    if (bgr.size() != cv::Size(1280, 720)) cv::resize(bgr, bgr, {1280, 720}, 0, 0, cv::INTER_AREA);
     auto plates = detector.detect(bgr);
     const auto now = start + std::chrono::duration_cast<Clock::duration>(
                                std::chrono::duration<double>(frame / fps));
-    json row = {{"frame",frame},{"seconds",frame / fps},{"observed",json::array()},
-                {"model",json::array()}};
+    json row = {
+      {"frame", frame},
+      {"seconds", frame / fps},
+      {"observed", json::array()},
+      {"model", json::array()},
+      {"forecast_100ms", json::array()}};
     for (const auto & p : plates) {
       json corners = json::array();
-      for (const auto & q : p.points) corners.push_back({q.x,q.y});
-      row["observed"].push_back({{"class",auto_aim::ARMOR_NAMES.at(p.name)},
-         {"team",auto_aim::COLORS.at(p.color)},{"confidence",p.confidence},{"corners",corners}});
+      for (const auto & q : p.points) corners.push_back({q.x, q.y});
+      row["observed"].push_back(
+        {{"class", auto_aim::plate_label(p.name)},
+         {"team", auto_aim::COLORS.at(p.color)},
+         {"confidence", p.confidence},
+         {"corners", corners}});
     }
     auto targets = tracker.track(plates, now, false);
     row["state"] = tracker.state();
     if (!targets.empty()) {
-      auto & target = targets.front();
-      for (const auto & pose : target.armor_xyza_list()) {
-        json pixels = json::array();
-        for (auto p : solver.reproject_armor(pose.head<3>(), pose[3], target.armor_type, target.name))
-          pixels.push_back({p.x, p.y});
-        row["model"].push_back({{"xyz_m",{pose.x(),pose.y(),pose.z()}},
-                                  {"yaw_rad",pose[3]},{"corners",pixels}});
-      }
+      // Work on the track snapshot. Forecasting must never advance the real EKF clock.
+      auto target = targets.front();
+      auto project = [&](json & output) {
+        for (const auto & pose : target.armor_xyza_list()) {
+          json pixels = json::array();
+          for (auto p :
+               solver.reproject_armor(pose.head<3>(), pose[3], target.armor_type, target.name))
+            pixels.push_back({p.x, p.y});
+          output.push_back(
+            {{"xyz_m", {pose.x(), pose.y(), pose.z()}}, {"yaw_rad", pose[3]}, {"corners", pixels}});
+        }
+      };
+      project(row["model"]);
+      target.predict(0.1);
+      project(row["forecast_100ms"]);
     }
     std::cout << row.dump() << '\n';
     ++frame;

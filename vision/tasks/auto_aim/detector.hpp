@@ -1,6 +1,7 @@
 #pragma once
-#include "armor.hpp"
 #include <yaml-cpp/yaml.h>
+
+#include "armor.hpp"
 
 namespace auto_aim
 {
@@ -14,6 +15,7 @@ public:
   explicit Detector(const std::string & path, bool debug = false);
   explicit Detector(const YAML::Node & config);
   std::list<Armor> detect(const cv::Mat & bgr, int frame_count = -1) const;
+
 private:
   PlateGeometry geometry_;
   float threshold_ = 0.88f;

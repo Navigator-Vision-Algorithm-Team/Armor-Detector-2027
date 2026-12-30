@@ -1,6 +1,7 @@
 #pragma once
-#include "armor.hpp"
 #include <opencv2/core/eigen.hpp>
+
+#include "armor.hpp"
 
 namespace auto_aim
 {
@@ -12,6 +13,6 @@ struct PnPResult
   double reprojection_error = 0;
 };
 std::vector<cv::Point3f> armor_object_points(const PlateGeometry & geometry);
-PnPResult solve_pnp_armor(const Armor & armor, const cv::Mat & camera_matrix,
-                          const cv::Mat & distort_coeffs);
+PnPResult solve_pnp_armor(
+  const Armor & armor, const cv::Mat & camera_matrix, const cv::Mat & distort_coeffs);
 }  // namespace auto_aim

@@ -147,7 +147,6 @@ omni_fov_v_4: 27.60                  # 相机垂直 FOV (度)
 # omni_R_camera2gimbal_4: [0, 0, 1, -1, 0, 0, 0, -1, 0]
 # omni_t_camera2gimbal_4: [0, 0, 0]
 
-# ----- 神经网络 (YOLO) -----
 
 # ----- ROI (感兴趣区域) -----
 use_roi: false                      # 是否启用 ROI 裁剪
@@ -157,7 +156,6 @@ roi:                                # ROI 区域 (像素坐标)
   width: 600
   height: 600
 
-# ----- 传统视觉方法参数 -----
 
 # ----- 跟踪器 (Tracker/EKF) -----
 min_detect_count: 5                 # 连续检测到多少次后进入跟踪状态

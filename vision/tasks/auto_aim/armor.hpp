@@ -2,9 +2,9 @@
 #define AUTO_AIM__ARMOR_HPP
 
 #include <Eigen/Dense>
-#include <opencv2/opencv.hpp>
 #include <array>
 #include <list>
+#include <opencv2/opencv.hpp>
 #include <string>
 #include <vector>
 
@@ -19,7 +19,10 @@ enum Color
 };
 const std::vector<std::string> COLORS = {"red", "blue", "extinguish", "purple"};
 
-enum ArmorType { matrix };
+enum ArmorType
+{
+  matrix
+};
 inline const std::vector<std::string> ARMOR_TYPES = {"matrix"};
 
 enum ArmorName
@@ -36,6 +39,27 @@ enum ArmorName
 };
 const std::vector<std::string> ARMOR_NAMES = {"one",    "two",     "three", "four",     "five",
                                               "sentry", "outpost", "base",  "not_armor"};
+
+// The panel glyph differs from the legacy enum ordinal used by the navigation wire format.
+inline std::string plate_label(ArmorName n)
+{
+  switch (n) {
+    case one:
+      return "1";
+    case three:
+      return "3";
+    case four:
+      return "4";
+    case sentry:
+      return "7";
+    case base:
+      return "base";
+    case outpost:
+      return "outpost";
+    default:
+      return "unknown";
+  }
+}
 
 enum ArmorPriority
 {
@@ -65,7 +89,7 @@ struct Armor
   double confidence = 0;
   cv::Rect box;
   cv::Point2f center{}, center_norm{};
-  std::vector<cv::Point2f> points;  // TL, TR, BR, BL in the full frame
+  std::vector<cv::Point2f> points;      // TL, TR, BR, BL in the full frame
   std::array<float, 4> edge_support{};  // top, right, bottom, left
   PlateGeometry geometry;
   double reprojection_error = 0;

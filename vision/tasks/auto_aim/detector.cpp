@@ -1,10 +1,11 @@
 #include "detector.hpp"
-#include "armor/core.h"
 
 #include <algorithm>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
+
+#include "armor/core.h"
 
 namespace auto_aim
 {
@@ -41,8 +42,10 @@ Detector::Detector(const YAML::Node & config) : geometry_(load_plate_geometry(co
   if (crop_) {
     const auto r = config["roi"];
     roi_ = {r["x"].as<int>(), r["y"].as<int>(), r["width"].as<int>(), r["height"].as<int>()};
-    if (roi_.x < 0 || roi_.y < 0 || roi_.width < -1 || roi_.height < -1 ||
-        !roi_.width || !roi_.height) throw std::invalid_argument("Invalid ROI");
+    if (
+      roi_.x < 0 || roi_.y < 0 || roi_.width < -1 || roi_.height < -1 || !roi_.width ||
+      !roi_.height)
+      throw std::invalid_argument("Invalid ROI");
   }
 }
 
@@ -63,8 +66,9 @@ std::list<Armor> Detector::detect(const cv::Mat & bgr, int) const
   const auto view = bgr(r);
   // Preserve row stride for non-contiguous ROIs, without a copy or letterboxing.
   std::array<::Armor, 128> raw;
-  const int count = armor_detect(view.data, view.cols, view.rows, static_cast<int>(view.step[0]),
-                                 raw.data(), static_cast<int>(raw.size()), threshold_);
+  const int count = armor_detect(
+    view.data, view.cols, view.rows, static_cast<int>(view.step[0]), raw.data(),
+    static_cast<int>(raw.size()), threshold_);
   if (count < 0) throw std::runtime_error("RMU detector rejected the frame size");
   for (int i = 0; i < count; ++i) {
     const auto & row = raw[i];
@@ -76,7 +80,7 @@ std::list<Armor> Detector::detect(const cv::Mat & bgr, int) const
     plate.confidence = row.prob[plate.class_id];
     plate.points.reserve(4);
     for (int j = 0; j < 4; ++j) {
-      const cv::Point2f point(row.xy[2*j] + r.x, row.xy[2*j+1] + r.y);
+      const cv::Point2f point(row.xy[2 * j] + r.x, row.xy[2 * j + 1] + r.y);
       plate.points.push_back(point);
       plate.center += point * .25f;
       plate.edge_support[j] = row.support[j];

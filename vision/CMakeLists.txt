@@ -16,8 +16,8 @@ set(CMAKE_INSTALL_RPATH "$ORIGIN")
 set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
 
 # 用 DT_RPATH 而不是默认的 DT_RUNPATH：RUNPATH 只对直接依赖生效且不传递，
-# 于是程序能找到同目录的 libopenvino.so，但 libopenvino.so 自己找不到同目录的
-# libtbb.so，干净机器上启动即失败。DT_RPATH 是全局搜索列表，可让 bin/ 真正自包含。
+# 于是程序能找到同目录的 libopenvino.so，但 相机 SDK 自己找不到同目录的
+# 传输层依赖，干净机器上启动即失败。DT_RPATH 是全局搜索列表，可让 bin/ 真正自包含。
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--disable-new-dtags")
 
 set(CMAKE_CXX_STANDARD 20)
@@ -125,9 +125,8 @@ add_subdirectory(tests)
 ################## install ##################
 # 把编译产物与所有运行所需资源打包到 <prefix>（默认项目根 install/），
 # 形成自包含部署目录：
-#   install/bin/      可执行文件 + 相机 SDK(.so) + OpenVINO 运行库 + TBB
+#   install/bin/      可执行文件 + 相机 SDK(.so)
 #   install/configs/ 推理配置
-#   install/assets/  模型文件
 # 注意：OpenCV / fmt / Eigen / spdlog / yaml-cpp / nlohmann 等为系统库（apt 安装），
 #       不打包，目标机需先装好这些 apt 依赖。
 

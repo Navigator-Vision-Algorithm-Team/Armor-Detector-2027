@@ -1,4 +1,5 @@
 #include "pnp.hpp"
+
 #include <cmath>
 
 namespace auto_aim
@@ -13,8 +14,10 @@ PnPResult solve_pnp_armor(const Armor & armor, const cv::Mat & K, const cv::Mat 
 {
   PnPResult result;
   const auto & q = armor.points;
-  if (q.size() != 4 || K.rows != 3 || K.cols != 3 || K.channels() != 1 ||
-      !cv::checkRange(K) || (!D.empty() && !cv::checkRange(D))) return result;
+  if (
+    q.size() != 4 || K.rows != 3 || K.cols != 3 || K.channels() != 1 || !cv::checkRange(K) ||
+    (!D.empty() && !cv::checkRange(D)))
+    return result;
   for (const auto & p : q)
     if (!std::isfinite(p.x) || !std::isfinite(p.y)) return result;
   if (!cv::isContourConvex(q) || cv::contourArea(q, true) < 10.) return result;
@@ -32,8 +35,8 @@ PnPResult solve_pnp_armor(const Armor & armor, const cv::Mat & K, const cv::Mat 
       cv::cv2eigen(R, rot);
       cv::cv2eigen(translations[i], pos);
       // With this point order +X points from the visible plate into the chassis.
-      if (!pos.allFinite() || !rot.allFinite() || pos.z() <= 0. ||
-          rot.col(0).dot(pos) <= 0.) continue;
+      if (!pos.allFinite() || !rot.allFinite() || pos.z() <= 0. || rot.col(0).dot(pos) <= 0.)
+        continue;
       std::vector<cv::Point2f> projected;
       cv::projectPoints(model, rotations[i], translations[i], K, D, projected);
       double error = 0.;
@@ -43,7 +46,9 @@ PnPResult solve_pnp_armor(const Armor & armor, const cv::Mat & K, const cv::Mat 
         result = {true, pos, rot, error};
       }
     }
-  } catch (const cv::Exception &) { return {}; }
+  } catch (const cv::Exception &) {
+    return {};
+  }
   return result;
 }
 }  // namespace auto_aim

@@ -142,7 +142,7 @@ void annotate(
   const int thick = std::max(1, static_cast<int>(std::round(2 * s)));
 
   for (const auto & armor : armors) {
-    const int id = static_cast<int>(armor.name) + 1;  // 与裁判系统一致：one=1 ... base=8
+    const std::string id = plate_label(armor.name);
     const cv::Scalar color = armor_color(armor.color);
 
     cv::rectangle(img, armor.box, color, thick);
@@ -161,7 +161,7 @@ void annotate(
       img, label, org, cv::FONT_HERSHEY_SIMPLEX, 0.6 * s, cv::Scalar(0, 0, 0), thick, cv::LINE_AA);
 
     // 框中心的大号数字：远处也能一眼看清是几号敌人
-    const std::string number = std::to_string(id);
+    const std::string & number = id;
     int nbase = 0;
     const auto nsize = cv::getTextSize(number, cv::FONT_HERSHEY_SIMPLEX, 1.4 * s, thick + 1, &nbase);
     cv::putText(
@@ -174,7 +174,7 @@ void annotate(
 
   std::vector<std::string> lines;
   lines.push_back(fmt::format(
-    "[{}] YOLO {:.1f} FPS ({:.1f} ms)  loop {:.1f} Hz  boxes {}", tag, yolo_fps, yolo_ms, loop_fps,
+    "[{}] RMU27 {:.1f} FPS ({:.1f} ms)  loop {:.1f} Hz  boxes {}", tag, yolo_fps, yolo_ms, loop_fps,
     armors.size()));
 
   if (!status.state.empty()) lines.back() += "  state: " + status.state;
