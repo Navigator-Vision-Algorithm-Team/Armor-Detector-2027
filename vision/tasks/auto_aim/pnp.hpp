@@ -1,4 +1,5 @@
 #pragma once
+#include <Eigen/Dense>  // Must precede the OpenCV conversion header.
 #include <opencv2/core/eigen.hpp>
 
 #include "armor.hpp"

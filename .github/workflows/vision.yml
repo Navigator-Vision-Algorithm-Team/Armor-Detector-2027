@@ -2,7 +2,7 @@ name: Linux vision build
 on:
   push:
     branches: [main]
-    paths: ['armor/**', 'vision/**', '.github/workflows/vision.yml']
+    paths: ['armor/*.cpp', 'armor/*.h', 'vision/**', '.github/workflows/vision.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends git ca-certificates cmake g++ python3 libopencv-dev libeigen3-dev libfmt-dev libspdlog-dev libyaml-cpp-dev nlohmann-json3-dev libusb-1.0-0-dev ninja-build
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Build the offline pipeline
